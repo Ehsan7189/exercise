@@ -5,6 +5,11 @@ $students = [
     ["name" => "milad", "grades" => [18, 19, 18.9, 17, 19]]
 ];
 
+
+$opr = $_GET["opr"] ?? -1;
+$name = $_GET["name"] ?? "";
+$garades = $_GET["garades"] ?? [];
+
 function showList($studeList)
 {
 
@@ -14,28 +19,41 @@ function showList($studeList)
         foreach ($student["grades"] as $garade) {
             $result .= $garade . " ";
         }
-        $result .= '<br><br>-----------------------';
+        $result .= '<br><br>------------------------';
         return $result;
 
     }
 }
 
+function addStudent($name, $garde)
+{
+    return ["name" => $name, "grades" => $garde];
+}
+
+function opration($command, $list)
+{
+
+    switch ($command) {
+        case '1':
+            echo "lists of students";
+            echo "==================";
+
+            showList($list);
+
+            break;
+        case '2':
+            echo "add student";
+            echo "==================";
+
+            addStudent();
 
 
-// function opration($command)
-// {
+            showList();
 
-//     switch ($command) {
-//         case '1':
-//             echo "lists of students";
-//             echo "=" * 18;
+            break;
 
-//             showList();
-
-//             break;
-
-//         default:
-//             # code...
-//             break;
-//     }
-// }
+        default:
+            # code...
+            break;
+    }
+}
