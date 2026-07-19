@@ -30,30 +30,32 @@ function addStudent($name, $garde)
     return ["name" => $name, "grades" => $garde];
 }
 
-function opration($command, $list)
-{
+// function opration($command, &$students, &$name, &$grades)
+// {
 
-    switch ($command) {
-        case '1':
-            echo "lists of students";
-            echo "==================";
+//     switch ($command) {
+//         case '1':
+//             echo "lists of students";
+//             echo "==================";
 
-            showList($list);
+//             showList($students);
 
-            break;
-        case '2':
-            echo "add student";
-            echo "==================";
+//             break;
+//         case '2':
+//             echo "add student";
+//             echo "==================";
 
-            addStudent();
+//             addStudent($name, $grades);
 
 
-            showList();
+//             showList();
 
-            break;
+//             break;
 
-        default:
-            # code...
-            break;
-    }
-}
+//         default:
+//             # code...
+//             break;
+//     }
+// }
+
+
