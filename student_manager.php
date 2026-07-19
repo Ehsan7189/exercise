@@ -5,24 +5,32 @@ $student = [
     ["name" => "milad", "grades" => [18, 19, 18.9, 17, 19]]
 ];
 
-function showList()
+function showList($studeList)
 {
-
-}
-
-function opration($command)
-{
-
-    switch ($command) {
-        case '1':
-            echo "lists of students";
-
-            showList()
-
-            break;
-
-        default:
-            # code...
-            break;
+    foreach ($studeList as $student) {
+        return "name:" . $student["name"] . "<br>";
+        foreach ($student["grades"] as $garade) {
+            return $garade;
+        }
     }
 }
+
+
+
+// function opration($command)
+// {
+
+//     switch ($command) {
+//         case '1':
+//             echo "lists of students";
+//             echo "=" * 18;
+
+//             showList();
+
+//             break;
+
+//         default:
+//             # code...
+//             break;
+//     }
+// }
