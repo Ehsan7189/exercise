@@ -30,7 +30,29 @@ function addStudent($name, $garde)
     return ["name" => $name, "grades" => $garde];
 }
 
-function opration($command, &$students, &$name, &$grades)
+function searchStu($list, $filed, $value)
+{
+
+    $foundStudent = null;
+
+    foreach ($list as $student) {
+        if ($student[$filed] === $value) {
+            $foundStudent = $student;
+            break;
+        }
+
+
+    }
+
+    if ($foundStudent !== null) {
+        return $foundStudent;
+    } else {
+        ;
+        return "studetn not found";
+    }
+}
+
+function opration($command, &$students, &$name, &$grades, $filed = '')
 {
 
     switch ($command) {
@@ -45,10 +67,22 @@ function opration($command, &$students, &$name, &$grades)
             echo "add student";
             echo "==================";
 
-            addStudent($name, $grades);
+            $students[] = addStudent($name, $grades);
 
+            break;
 
-            showList();
+        case '3':
+            echo "add student";
+            echo "==================";
+
+            $students[] = addStudent($name, $grades);
+
+            break;
+
+        case '4':
+            echo "serch";
+
+            searchStu();
 
             break;
 
